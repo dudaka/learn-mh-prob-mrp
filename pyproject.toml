@@ -1,0 +1,17 @@
+[project]
+name = "mrp-sim"
+version = "0.1.0"
+description = "Stage 2b simulator: realizes ALGORITHMS.md, produces ABLATION_LOG.md evidence"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+]
+
+[dependency-groups]
+# python-sat is used only to cross-check the log-linear model against
+# Vasileiou's PLMRP code (check_equiv.py). The simulator itself enumerates
+# the 2^n worlds directly, so the hot learner loop needs only numpy.
+crosscheck = ["python-sat>=1.8"]
+
+[tool.uv]
+package = false
